@@ -11,7 +11,7 @@
 --acc:#b8566a;--acc-bg:#F9E9E9;--card:#fff;--mut:#6a6c80;--bd:#efdcdc;--sh:0 14px 30px -18px rgba(48,50,71,.35)}
 body.acomp{--acc:#7a68a8;--acc-bg:#eeeaf6;--bd:#e3ddf0}
 body.prof{--acc:#4a6a94;--acc-bg:#e7eef7;--bd:#d9e2ee;--creme:#fbf7ef}
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0}#app:focus{outline:none}.ph{place-items:center;color:var(--acc)}.ph svg{width:5rem;height:5rem;fill:none;stroke:currentColor;stroke-width:1.2}
 body{font:17px/1.65 "Nunito Sans",system-ui,sans-serif;color:var(--tx);background:var(--creme);min-height:100vh;display:flex;flex-direction:column}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.12;font-weight:700}
 h1{font-size:clamp(2.2rem,5vw,3.4rem)}h2{font-size:1.9rem}h3{font-size:1.3rem}
@@ -27,7 +27,7 @@ a{color:var(--acc)}p+p,p+ul,ul+p{margin-top:.8rem}ul{padding-left:1.2rem}li{marg
 #app{flex:1;max-width:1080px;width:100%;margin:auto;padding:2rem 1.25rem 6.5rem}
 .foot{text-align:center;font-size:.8rem;color:var(--mut);padding:1.5rem 1rem 5.5rem;border-top:1px solid var(--bd)}
 .home{display:grid;gap:2rem;align-items:center;text-align:center}
-.hero{width:min(18rem,70vw);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:top;box-shadow:var(--sh);border:5px solid #fff;background:var(--rosa-c);margin:auto;display:block}
+.hero{width:min(18rem,70vw);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:top;box-shadow:var(--sh);border:5px solid #fff;background:var(--rosa-c);margin:auto;display:block}
 .tag{margin-top:.8rem;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;color:#9b7a35;font-weight:700}
 .em{color:var(--acc);font-style:italic}
 .badge{display:inline-block;font-size:.78rem;border:1px solid var(--bd);background:#fff;border-radius:99px;padding:.15rem .8rem;color:var(--mut);margin-bottom:1rem}
@@ -177,7 +177,7 @@ const R={};
 R['']=()=>{document.body.className='';return `<section class="home"><div><span class="badge">Protótipo acadêmico</span><h1>Nasci com <span class="em">Respeito</span></h1><p class="tag">Informação. Autonomia. Segurança.</p><p style="margin-top:1rem;max-width:34rem">Um espaço para entender direitos na assistência obstétrica, prevenir violações e promover um cuidado respeitoso entre gestantes, acompanhantes e profissionais de saúde.</p>
 <div class="stack">${card('#/gestante','baby','Sou gestante','Direitos, quiz, diário e plano de parto')}${card('#/acompanhante','users','Sou acompanhante','Como posso ajudar?')}${card('#/profissional','steth','Sou profissional de saúde','Prática segura e responsabilidade civil')}</div>
 <p style="margin-top:1.4rem"><a href="#/sobre">Sobre o projeto</a></p></div>
-<div><img class="hero" src="assets/hero-maternidade.jpg" width="896" height="896" alt="Ilustração de gestante acariciando a barriga" onerror="this.removeAttribute('src');this.alt=''"></div></section>${AVISO}`};
+<div><img class="hero" src="assets/hero-maternidade.jpg" width="896" height="896" alt="Ilustração de gestante acariciando a barriga" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="hero ph" style="display:none" aria-hidden="true">${ic('heart')}</div></div></section>${AVISO}`};
 R['sobre']=()=>{document.body.className='';const f=store.get('sobre',{});
  const fields=[['integrantes','Integrantes do grupo'],['professor','Professor(a) orientador(a)'],['instituicao','Instituição'],['semestre','Semestre']];
  return `${back('#/','Início')}<h1>Sobre o projeto</h1><div class="box"><p><b>Nome:</b> Nasci com Respeito</p><p><b>Objetivo:</b> ampliar o acesso à informação, promover autonomia e contribuir para a prevenção de violações de direitos e conflitos relacionados à assistência obstétrica.</p><p><b>Público-alvo:</b> gestantes, acompanhantes e profissionais de saúde.</p><p><b>Fundamento da proposta:</b> a assimetria de informação pode dificultar a compreensão de direitos, procedimentos e caminhos de orientação.</p><p><b>Disciplina:</b> Experiência Aplicada em Obrigações, Danos e Responsabilidades (Direito).</p></div>
