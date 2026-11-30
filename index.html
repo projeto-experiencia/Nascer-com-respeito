@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nasci com Respeito — Informação. Autonomia. Segurança.</title>
+<meta name="description" content="Protótipo acadêmico sobre direitos das gestantes, prevenção da violência obstétrica e responsabilidade civil.">
+<meta property="og:title" content="Nasci com Respeito"><meta property="og:description" content="Informação. Autonomia. Segurança. Protótipo acadêmico sobre direitos na assistência obstétrica.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--rosa:#E9A5B0;--rosa-c:#F9E9E9;--lilas:#A99ACB;--azul:#607FA8;--ouro:#C5A66A;--creme:#FFF9F5;--tx:#303247;
+--acc:#b8566a;--acc-bg:#F9E9E9;--card:#fff;--mut:#6a6c80;--bd:#efdcdc;--sh:0 14px 30px -18px rgba(48,50,71,.35)}
+body.acomp{--acc:#7a68a8;--acc-bg:#eeeaf6;--bd:#e3ddf0}
+body.prof{--acc:#4a6a94;--acc-bg:#e7eef7;--bd:#d9e2ee;--creme:#fbf7ef}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.65 "Nunito Sans",system-ui,sans-serif;color:var(--tx);background:var(--creme);min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.12;font-weight:700}
+h1{font-size:clamp(2.2rem,5vw,3.4rem)}h2{font-size:1.9rem}h3{font-size:1.3rem}
+a{color:var(--acc)}p+p,p+ul,ul+p{margin-top:.8rem}ul{padding-left:1.2rem}li{margin:.25rem 0}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:10px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:.5rem;z-index:9}
+.top{background:rgba(255,249,245,.92);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+.bar{max-width:1080px;margin:auto;padding:.7rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:.5rem;font:700 1.45rem "Cormorant Garamond",serif;text-decoration:none;color:var(--tx)}
+.brand svg{width:1.5rem;fill:var(--rosa);stroke:var(--acc)}
+.top nav{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.95rem}.top nav a{text-decoration:none;color:var(--tx);padding:.15rem 0;border-bottom:2px solid transparent}
+.top nav a:hover,.top nav a[aria-current]{border-color:var(--ouro)}
+#app{flex:1;max-width:1080px;width:100%;margin:auto;padding:2rem 1.25rem 6.5rem}
+.foot{text-align:center;font-size:.8rem;color:var(--mut);padding:1.5rem 1rem 5.5rem;border-top:1px solid var(--bd)}
+.home{display:grid;gap:2rem;align-items:center;text-align:center}
+.hero{width:min(18rem,70vw);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:top;box-shadow:var(--sh);border:5px solid #fff;background:var(--rosa-c);margin:auto;display:block}
+.tag{margin-top:.8rem;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;color:#9b7a35;font-weight:700}
+.em{color:var(--acc);font-style:italic}
+.badge{display:inline-block;font-size:.78rem;border:1px solid var(--bd);background:#fff;border-radius:99px;padding:.15rem .8rem;color:var(--mut);margin-bottom:1rem}
+.stack{display:grid;gap:.8rem;margin-top:1.6rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:1.5rem}
+.card{display:flex;gap:1rem;align-items:center;text-align:left;width:100%;font:inherit;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--bd);border-radius:1.25rem;padding:1.1rem;box-shadow:var(--sh);cursor:pointer;transition:transform .2s}
+a.card:hover,button.card:hover{transform:translateY(-2px)}
+.card b{display:block}.card small{color:var(--mut);display:block;line-height:1.4;margin-top:.15rem}
+.ic{flex:none;width:2.9rem;height:2.9rem;border-radius:1rem;background:var(--acc-bg);color:var(--acc);display:grid;place-items:center}
+.ic svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:1.25rem;padding:1.4rem;box-shadow:var(--sh);margin-top:1.2rem}
+.note{background:var(--acc-bg);border-left:4px solid var(--ouro);border-radius:.8rem;padding:.8rem 1rem;font-size:.92rem;margin-top:1.2rem}
+.alert{background:#fdecec;border-left-color:#c0504d}
+.back{display:inline-block;margin-bottom:1rem;font-size:.95rem}
+.sub{display:flex;gap:.3rem;overflow-x:auto;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--bd);padding:.4rem;z-index:6;justify-content:space-around}
+.sub a{flex:1;min-width:58px;text-align:center;font-size:.72rem;text-decoration:none;color:var(--mut);padding:.3rem;border-radius:.8rem}
+.sub a svg{display:block;margin:0 auto 2px;width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.7}
+.sub a[aria-current]{color:var(--acc);background:var(--acc-bg);font-weight:700}
+label{display:block;font-weight:600;margin-top:1rem;font-size:.95rem}
+input,textarea,select{width:100%;font:inherit;color:inherit;border:1px solid #d9cfd0;border-radius:.8rem;padding:.65rem .8rem;background:#fff;margin-top:.3rem}
+textarea{min-height:5.5rem;resize:vertical}
+.btn{font:inherit;font-weight:700;border:0;border-radius:99px;padding:.7rem 1.4rem;background:var(--acc);color:#fff;cursor:pointer;margin-top:1.1rem}
+.btn.alt{background:#fff;color:var(--acc);border:1.5px solid var(--acc);margin-left:.5rem}
+.btn.sm{padding:.35rem .9rem;font-size:.85rem;margin:0}
+.msg{margin-top:1rem;font-weight:600}.ok{color:#2f7a4d}.err{color:#b3261e}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--bd);border-radius:1rem;padding:.8rem 1rem;margin-top:.6rem;cursor:pointer;color:inherit}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--acc-bg)}
+.check{display:flex;gap:.7rem;align-items:flex-start;margin:0;font-weight:400;padding:.6rem 0;border-bottom:1px solid var(--bd)}
+.check input{width:1.3rem;height:1.3rem;margin:.2rem 0 0;accent-color:var(--acc)}
+.prog{height:.5rem;background:var(--bd);border-radius:9px;overflow:hidden;margin-top:.8rem}.prog i{display:block;height:100%;background:var(--ouro);transition:width .3s}
+details{background:var(--card);border:1px solid var(--bd);border-radius:1rem;padding:.9rem 1.1rem;margin-top:.8rem}
+summary{font-weight:700;cursor:pointer}details[open] summary{margin-bottom:.6rem}
+.flow{display:grid;gap:.3rem;justify-items:center;margin-top:1.5rem}
+.flow button{width:min(22rem,100%);font:700 1rem "Nunito Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:.9rem;border-radius:1rem;border:2px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer}
+.flow button[aria-pressed=true]{background:var(--acc);color:#fff}.flow span{color:var(--ouro);font-size:1.4rem;line-height:1}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem}.tabs a{padding:.4rem 1rem;border-radius:99px;border:1px solid var(--acc);text-decoration:none}.tabs a[aria-current]{background:var(--acc);color:#fff}
+.ref{font-size:.88rem;color:var(--mut)}
+.rec{border:1px solid var(--bd);border-radius:1rem;padding:1rem;margin-top:.8rem;background:#fff}
+@media(min-width:820px){
+ .home{grid-template-columns:1fr 1fr;text-align:left}.home .hero{margin:0 0 0 auto;width:22rem}
+ .sub{position:static;border:1px solid var(--bd);border-radius:1.2rem;margin-bottom:1.5rem;padding:.4rem}.foot{padding-bottom:1.5rem}#app{padding-bottom:3rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Ir para o conteúdo</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>Nasci com Respeito</a>
+  <nav aria-label="Principal"><a href="#/gestante">Gestante</a><a href="#/acompanhante">Acompanhante</a><a href="#/profissional">Profissional</a><a href="#/responsabilidade-civil">Responsabilidade civil</a><a href="#/sobre">Sobre</a></nav>
+</div></header>
+<main id="app" tabindex="-1"></main>
+<footer class="foot">Protótipo acadêmico. Conteúdo educativo: não substitui orientação médica ou jurídica.</footer>
+<script>const P='https://www.planalto.gov.br/ccivil_03/';
+const REF={
+ l8080:{t:'Lei nº 8.080/1990 (Lei Orgânica da Saúde), art. 19-J',u:P+'leis/l8080.htm',d:'texto vigente: conferir no link'},
+ l14737:{t:'Lei nº 14.737/2023 (acompanhante em consultas, exames e procedimentos)',u:P+'_ato2023-2026/2023/lei/l14737.htm',d:'consultada em 27/11/2026'},
+ l11108:{t:'Lei nº 11.108/2005 (acompanhante no parto, SUS)',u:'https://www2.camara.leg.br/legin/fed/lei/2005/lei-11108-7-abril-2005-536370-publicacaooriginal-26874-pl.html',d:'consultada em 27/11/2026'},
+ cdc:{t:'Lei nº 8.078/1990 (Código de Defesa do Consumidor), arts. 6º, III e 14',u:P+'leis/l8078compilado.htm',d:'texto vigente: conferir no link'},
+ cc:{t:'Lei nº 10.406/2002 (Código Civil), arts. 186, 927 e 951',u:P+'leis/2002/l10406compilada.htm',d:'texto vigente: conferir no link'},
+ cem:{t:'Resolução CFM nº 2.217/2018 (Código de Ética Médica), arts. 22, 34 e 88',u:'https://sistemas.cfm.org.br/normas/visualizar/resolucoes/BR/2018/2217',d:'texto vigente: conferir no link'},
+ lgpd:{t:'Lei nº 13.709/2018 (LGPD), art. 11 (dados de saúde)',u:P+'_ato2015-2018/2018/lei/l13709.htm',d:'texto vigente: conferir no link'},
+ pront:{t:'Lei nº 13.787/2018 (prontuário do paciente)',u:P+'_ato2015-2018/2018/lei/l13787.htm',d:'texto vigente: conferir no link'},
+ cf:{t:'Constituição Federal, art. 1º, III e art. 5º, X',u:P+'constituicao/constituicao.htm',d:'texto vigente: conferir no link'}
+};
+const DIREITOS=[
+ {id:'informacao',ic:'book',t:'Informação clara',r:'Entender o que será feito, por quê e quais as alternativas.',
+  x:['Toda pessoa atendida pode receber explicações em linguagem que consiga compreender sobre diagnóstico, procedimentos, riscos e alternativas.','A informação deve ser adequada às suas condições de compreensão, e você pode pedir que seja repetida ou explicada de outro jeito.'],
+  p:['Pergunte: “Para que serve? Quais os riscos? Existe alternativa?”','Peça para a equipe explicar com outras palavras, se precisar.','Anote o que foi dito ou peça que seu acompanhante anote.'],f:['cdc','cem','cf']},
+ {id:'autonomia',ic:'heart',t:'Autonomia nas decisões',r:'Participar das escolhas sobre o seu corpo e o seu cuidado.',
+  x:['A gestante é protagonista do cuidado: as decisões devem ser compartilhadas com a equipe, que apresenta as opções e as circunstâncias clínicas.','Autonomia não elimina a avaliação clínica. Em situações de urgência, a equipe pode precisar agir rapidamente e deve explicar o que fez assim que possível.'],
+  p:['Leve suas dúvidas e preferências por escrito (veja a aba Plano de parto).','Peça tempo para pensar quando a situação permitir.'],f:['cem','cf']},
+ {id:'consentimento',ic:'pen',t:'Consentimento livre e esclarecido',r:'Concordar, ou não, depois de entender o procedimento.',
+  x:['O consentimento é a concordância dada depois de informação adequada, sem pressão. Em regra, procedimentos exigem que o paciente seja esclarecido e consinta.','Há exceções, como risco iminente de vida. Cada caso depende das circunstâncias concretas.'],
+  p:['Leia antes de assinar qualquer termo e pergunte o que não entender.','Você pode pedir cópia dos documentos que assinar.'],f:['cem','cc','cdc']},
+ {id:'dignidade',ic:'shield',t:'Dignidade e privacidade',r:'Ser tratada com respeito, sigilo e proteção da intimidade.',
+  x:['O atendimento deve respeitar sua dignidade, sua intimidade e o sigilo das informações de saúde, que são dados pessoais sensíveis.','Isso inclui o modo como a equipe se dirige a você e a proteção da sua exposição durante exames e procedimentos.'],
+  p:['Você pode pedir que a porta seja fechada e que apenas as pessoas necessárias estejam presentes.','Registre, se quiser, como foi o tratamento recebido (veja o Diário).'],f:['cf','lgpd','cem']},
+ {id:'acompanhante',ic:'users',t:'Presença de acompanhante',r:'Ter uma pessoa de sua escolha ao seu lado.',
+  x:['No SUS, a Lei 11.108/2005 garante a presença de acompanhante durante o trabalho de parto, parto e pós-parto imediato.','A Lei 14.737/2023 ampliou o direito: em consultas, exames e procedimentos, em serviços públicos e privados, a mulher pode ser acompanhada por pessoa maior de idade que ela indicar.','Confira no texto da lei as condições e exceções previstas.'],
+  p:['Escolha com antecedência quem vai acompanhar e avise essa pessoa.','Se houver recusa, peça que seja explicada e busque os canais da aba Preciso de ajuda.'],f:['l14737','l11108','l8080']},
+ {id:'prontuario',ic:'file',t:'Acesso ao prontuário',r:'Saber o que foi registrado sobre o seu atendimento.',
+  x:['O prontuário reúne as informações do seu atendimento. O paciente pode solicitar acesso e cópia, observadas as regras do serviço e da legislação.','Registros completos ajudam a esclarecer o que aconteceu, tanto para a paciente quanto para a equipe.'],
+  p:['Solicite por escrito e guarde o protocolo do pedido.','Peça também o resumo de alta e o cartão da gestante atualizados.'],f:['cem','pront','lgpd']}
+];
+const QUIZ=[
+ {s:'Durante o parto, foi realizado um procedimento sem que a gestante recebesse explicações prévias. O que ela pode fazer?',
+  o:[['Aceitar em silêncio, porque a equipe sabe o que faz.',0,'Confiar na equipe é natural, mas você mantém o direito de saber o que foi feito e por quê.'],['Pedir à equipe que explique o que foi feito e por quê, e solicitar o registro no prontuário.',1,'Pedir explicação e registro é um caminho adequado: esclarece os fatos e reforça o dever de informação.'],['Entrar na Justiça imediatamente, sem conversar antes.',0,'A via judicial existe, mas costuma ser mais útil começar pelo esclarecimento e pelo registro dos fatos. Cada caso é único.']],
+  d:'Informação clara; consentimento, quando aplicável; acesso ao prontuário.',c:'Conversar com a equipe, falar com a ouvidoria do serviço, Disque 136 (SUS) e, se necessário, orientação jurídica.'},
+ {s:'A gestante quer a presença da sua irmã durante uma consulta de pré-natal, e a recepção diz que “não é permitido”. O que pode ser feito?',
+  o:[['Dispensar a irmã para não causar problemas.',0,'Você não precisa abrir mão do direito para evitar conflito. Vale conferir o que a lei prevê.'],['Pedir que a regra seja explicada e informar que a lei prevê acompanhante em consultas, exames e procedimentos.',1,'A Lei 14.737/2023 trata justamente do direito de acompanhante em consultas, exames e procedimentos. Conferir o texto ajuda.'],['Fazer a consulta sem avisar ninguém e depois reclamar.',0,'Avisar antes e buscar esclarecimento costuma resolver mais rápido.']],
+  d:'Presença de acompanhante (Lei 14.737/2023; Lei 8.080, art. 19-J).',c:'Ouvidoria do serviço, Disque 136 (SUS) e, na saúde suplementar, ANS.'},
+ {s:'Uma gestante pede para ver o prontuário do seu atendimento e ouve que “isso não é possível”. O que ela pode fazer?',
+  o:[['Desistir, pois o prontuário pertence ao hospital.',0,'O prontuário é do serviço, mas o paciente pode pedir acesso às informações sobre o próprio atendimento.'],['Fazer o pedido por escrito, guardar o protocolo e, se não houver resposta, procurar a ouvidoria.',1,'Registrar o pedido por escrito cria um histórico do que foi solicitado e facilita os próximos passos.'],['Levar o documento de outra pessoa para tentar conseguir.',0,'Isso não é recomendado. Use sempre os canais formais.']],
+  d:'Acesso ao prontuário e a informações sobre o atendimento.',c:'Pedido formal, ouvidoria, Disque 136 e orientação jurídica.'},
+ {s:'Antes de um procedimento, a equipe entrega um termo para assinar rapidamente, sem explicar. O que a gestante pode fazer?',
+  o:[['Pedir tempo, ler e perguntar o que não entendeu antes de decidir.',1,'Quando a situação clínica permite, pedir tempo e esclarecer dúvidas é parte do consentimento informado.'],['Assinar, porque recusar pode piorar o atendimento.',0,'Assinar sem entender pode dificultar a proteção dos seus direitos. Se houver urgência, a equipe deve explicar a situação.'],['Rasgar o termo.',0,'Evite atitudes que gerem conflito. Peça esclarecimento e, se preciso, registre o ocorrido.']],
+  d:'Consentimento livre e esclarecido; informação.',c:'Conversar com a equipe, ouvidoria e orientação jurídica.'},
+ {s:'Uma gestante sentiu que foi tratada de forma desrespeitosa durante o atendimento. Qual é um bom primeiro passo?',
+  o:[['Anotar data, local e o que aconteceu enquanto lembra, e buscar orientação.',1,'Um registro feito logo depois ajuda a lembrar dos fatos. Ele não prova nada sozinho, mas organiza o relato.'],['Postar nas redes sociais sem registrar nada.',0,'Compartilhar é uma escolha sua, mas um registro organizado ajuda mais em eventuais providências.'],['Esquecer o assunto para não se desgastar.',0,'Você decide o que fazer, mas lembre que existem canais de acolhimento e orientação.']],
+  d:'Dignidade e privacidade; registro dos fatos.',c:'Ouvidoria do serviço, Disque 136, Ligue 180 e orientação jurídica.'}
+];
+const AJUDA=[
+ {t:'Quero entender meus direitos',ic:'book',to:'#/gestante/direitos',x:'Veja os cards sobre informação, autonomia, consentimento, dignidade, acompanhante e prontuário.'},
+ {t:'Quero registrar o que aconteceu',ic:'pen',to:'#/gestante/diario',x:'Use o Diário de atendimento para anotar data, local e fatos enquanto você lembra deles. O registro é demonstrativo e não é prova automática.'},
+ {t:'Quero buscar orientação',ic:'phone',x:'Canais oficiais para esclarecer dúvidas ou registrar manifestações. Não há promessa de atendimento em tempo real.',
+  l:['<b>Ouvidoria do próprio serviço de saúde</b>: costuma ter canal próprio na unidade ou no site.','<b>Disque 136, Ouvidoria-Geral do SUS</b>: segunda a sexta, 8h às 20h, e sábado, 8h às 18h (fonte: gov.br/saude, consultado em 27/11/2026).','<b>Ligue 180, Central de Atendimento à Mulher</b>: gratuito, 24 horas por dia (fonte: gov.br/mulheres, consultado em 27/11/2026).','<b>Defensoria Pública ou advogado(a) de sua confiança</b> para orientação jurídica.']},
+ {t:'Estou em uma situação de emergência',ic:'alert',em:1,x:'Se você ou o bebê estão em risco agora, procure imediatamente a unidade de saúde de emergência mais próxima ou ligue para o SAMU, <b>192</b>. Este aplicativo não presta atendimento em tempo real. Depois que a situação estiver segura, volte aqui para registrar e buscar orientação.'}
+];
+const ACOMP_INFO=[['Respeite as decisões e a autonomia da gestante','Seu papel é apoiar, não decidir por ela.'],['Ajude a formular perguntas','Antes das consultas, ajude a listar dúvidas e a lembrar de perguntar.'],['Anote informações relevantes','Nomes, horários, orientações e explicações dadas pela equipe.'],['Organize documentos','Cartão da gestante, exames, termos assinados e contatos.'],['Ofereça apoio emocional','Escute, acolha e mantenha a calma, sem pressionar.'],['Busque orientação quando houver preocupação','Converse primeiro com a equipe; se necessário, procure a ouvidoria e os canais oficiais.']];
+const ACOMP_CHECK=['Sei quem a gestante escolheu como acompanhante e combinamos o que ela espera de mim','Conheço o direito de acompanhante (Leis 11.108/2005 e 14.737/2023)','Tenho os documentos e o cartão da gestante organizados','Combinamos uma lista de dúvidas para levar à equipe','Sei que devo respeitar as decisões dela, mesmo quando eu pensaria diferente','Tenho o telefone dos canais de orientação à mão (Disque 136 e Ligue 180)','Combinei como vou cuidar de mim durante o acompanhamento'];
+const PROF_CHECK=['Expliquei o procedimento?','Informei sua finalidade?','Esclareci riscos, benefícios e alternativas relevantes?','Ofereci oportunidade para perguntas?','Verifiquei a compreensão da paciente?','Registrei adequadamente as informações no prontuário?','Obtive consentimento quando aplicável?'];
+const SITUACOES=[
+ ['A paciente recusa um procedimento',['Explique, em linguagem simples, a finalidade, os riscos de realizar e de não realizar, e as alternativas.','Respeite a autonomia: confirme que a decisão foi compreendida e informada.','Registre no prontuário a informação prestada e a decisão, conforme as normas do serviço.','Siga os protocolos institucionais e acione a chefia ou o comitê de ética quando previsto.']],
+ ['A paciente pede explicações adicionais',['Reserve tempo para responder, sem pressa.','Use palavras simples e confirme a compreensão pedindo que ela repita com suas palavras.','Ofereça material de apoio, se o serviço tiver.','Registre que as explicações foram dadas.']],
+ ['O acompanhante questiona uma intervenção',['Acolha a preocupação e explique à paciente e ao acompanhante o que está sendo feito.','Lembre que a paciente é quem decide, com apoio da pessoa que escolheu.','Mantenha a comunicação respeitosa e registre as orientações dadas.','Se houver conflito, siga o fluxo institucional.']],
+ ['Existe divergência de comunicação entre paciente e equipe',['Alinhe a equipe sobre quem comunica o quê e quando.','Use confirmação de entendimento e, se necessário, apoio de outro profissional ou de intérprete.','Documente as informações e combinados.','Registre melhorias possíveis para o serviço.']]
+];
+const CIVIL=[
+ ['Dever de informação','Informar o paciente de forma adequada sobre diagnóstico, procedimento, riscos e alternativas. Sua falta pode ser discutida como falha na prestação do serviço, conforme o caso.'],
+ ['Consentimento','Concordância livre e esclarecida, em regra necessária, com exceções como o risco iminente de vida. O termo escrito é um meio de registro, não substitui o esclarecimento.'],
+ ['Dever de cuidado','Agir com a diligência esperada de um profissional ou serviço de saúde, conforme técnica e protocolos. A obrigação do profissional costuma ser de meio, e não de garantir resultado.'],
+ ['Documentação assistencial','Prontuário e registros demonstram o que foi informado e feito. Registros claros protegem pacientes e profissionais.'],
+ ['Danos reconhecidos','Danos materiais (gastos, perdas), danos morais (lesão a direitos da personalidade), danos estéticos e outros reconhecidos pelo direito. O dano precisa ser demonstrado.'],
+ ['Nexo causal','Relação entre a conduta e o dano. Sem ela, em regra não há dever de indenizar, mesmo existindo dano.'],
+ ['Pressupostos e modalidades','Em geral: conduta, dano e nexo causal, com culpa na responsabilidade subjetiva (como a do profissional liberal, CDC art. 14, §4º e CC art. 951) e sem exigência de culpa na objetiva (como a do fornecedor de serviços, CDC art. 14, caput). O regime aplicável depende do caso.']
+];
+const FLUXO=[['Conduta','Ação ou omissão de quem presta o serviço. Avalia-se se houve dever de informar, de cuidar e de seguir os protocolos aplicáveis.'],['Análise do dano','Verifica-se se houve prejuízo material, moral, estético ou outro. Um resultado adverso, isoladamente, não comprova erro.'],['Nexo causal','Examina-se se a conduta provocou o dano. Muitas vezes isso depende de prova técnica.'],['Pressupostos da responsabilidade','Conforme o regime (subjetivo ou objetivo), analisam-se os requisitos legais, como a culpa, quando exigida.'],['Eventual reparação','Se reconhecida a responsabilidade, busca-se reparar o dano, por acordo ou decisão judicial, de forma proporcional ao caso.']];
+
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/>',heart:'<path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/>',pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.700 6 6M17 11a3 3 0 1 0 0-6M21 20c0-2.500-1.500-4.500-4-5"/>',file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 1-1 1.700M12 17h.01"/>',phone:'<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',alert:'<path d="M12 3L2 21h20zM12 10v5M12 18h.01"/>',baby:'<circle cx="12" cy="10" r="6"/><path d="M9 10h.01M15 10h.01M10 13c1 .7 3 .7 4 0M8 20h8"/>',steth:'<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>',scale:'<path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const card=(href,i,t,s)=>`<a class="card" href="${href}"><span class="ic">${ic(i)}</span><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></a>`;
+const AVISO='<p class="note">Conteúdo educativo. Este protótipo não é serviço médico nem jurídico e não determina se uma situação real configura violência obstétrica, erro médico ou responsabilidade civil.</p>';
+const store={get(k,d){try{const v=localStorage.getItem('ncr_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ncr_'+k,JSON.stringify(v));return true}catch(e){return false}}};
+const refs=ids=>`<h3 style="margin-top:1.4rem">Referências</h3><ul class="ref">${ids.map(i=>`<li><a href="${REF[i].u}" target="_blank" rel="noopener">${REF[i].t}</a> (${REF[i].d})</li>`).join('')}</ul>`;
+const subnav=cur=>`<nav class="sub" aria-label="Área da gestante">${[['gestante','home','Início'],['gestante/direitos','book','Direitos'],['gestante/quiz','help','Quiz'],['gestante/diario','pen','Diário'],['gestante/plano','heart','Plano'],['gestante/ajuda','phone','Ajuda']].map(([r,i,t])=>`<a href="#/${r}" ${cur===r?'aria-current="page"':''}>${ic(i)}${t}</a>`).join('')}</nav>`;
+const back=(h,t='Voltar')=>`<a class="back" href="${h}">← ${t}</a>`;
+
+function checklist(key,items,title,done){
+  const st=store.get(key,[]);const n=st.length;
+  return `<div class="box"><h2>${title}</h2><div class="prog" aria-hidden="true"><i style="width:${n/items.length*100}%"></i></div><p class="ref" aria-live="polite">${n} de ${items.length} itens marcados</p>${items.map((t,i)=>`<label class="check"><input type="checkbox" data-ck="${key}" data-i="${i}" ${st.includes(i)?'checked':''}> <span>${t}</span></label>`).join('')}
+  ${done?`<button class="btn" data-done="${key}" data-total="${items.length}">Concluir checklist</button>`:''}<button class="btn ${done?'alt':''}" data-reset="${key}">Reiniciar</button><p class="msg" id="ckmsg" role="status"></p></div>`;
+}
+const R={};
+R['']=()=>{document.body.className='';return `<section class="home"><div><span class="badge">Protótipo acadêmico</span><h1>Nasci com <span class="em">Respeito</span></h1><p class="tag">Informação. Autonomia. Segurança.</p><p style="margin-top:1rem;max-width:34rem">Um espaço para entender direitos na assistência obstétrica, prevenir violações e promover um cuidado respeitoso entre gestantes, acompanhantes e profissionais de saúde.</p>
+<div class="stack">${card('#/gestante','baby','Sou gestante','Direitos, quiz, diário e plano de parto')}${card('#/acompanhante','users','Sou acompanhante','Como posso ajudar?')}${card('#/profissional','steth','Sou profissional de saúde','Prática segura e responsabilidade civil')}</div>
+<p style="margin-top:1.4rem"><a href="#/sobre">Sobre o projeto</a></p></div>
+<div><img class="hero" src="assets/hero-maternidade.jpg" width="896" height="896" alt="Ilustração de gestante acariciando a barriga" onerror="this.removeAttribute('src');this.alt=''"></div></section>${AVISO}`};
+R['sobre']=()=>{document.body.className='';const f=store.get('sobre',{});
+ const fields=[['integrantes','Integrantes do grupo'],['professor','Professor(a) orientador(a)'],['instituicao','Instituição'],['semestre','Semestre']];
+ return `${back('#/','Início')}<h1>Sobre o projeto</h1><div class="box"><p><b>Nome:</b> Nasci com Respeito</p><p><b>Objetivo:</b> ampliar o acesso à informação, promover autonomia e contribuir para a prevenção de violações de direitos e conflitos relacionados à assistência obstétrica.</p><p><b>Público-alvo:</b> gestantes, acompanhantes e profissionais de saúde.</p><p><b>Fundamento da proposta:</b> a assimetria de informação pode dificultar a compreensão de direitos, procedimentos e caminhos de orientação.</p><p><b>Disciplina:</b> Experiência Aplicada em Obrigações, Danos e Responsabilidades (Direito).</p></div>
+ <form class="box" id="sobreF"><h2>Identificação do grupo</h2>${fields.map(([k,l])=>`<label>${l}<input name="${k}" value="${esc(f[k])}"></label>`).join('')}<button class="btn">Salvar</button><p class="msg ok" id="sm" role="status"></p></form>${AVISO}`};
+R['gestante']=()=>{document.body.className='';return `<h1>Área da gestante</h1><p>Escolha o que você precisa agora.</p><div class="grid">${card('#/gestante/direitos','book','Conheça seus direitos','Cards educativos')}${card('#/gestante/quiz','help','Isso é violência obstétrica?','Quiz com 5 situações')}${card('#/gestante/diario','pen','Meu diário de atendimento','Registre e consulte')}${card('#/gestante/plano','heart','Plano de parto','Suas preferências e dúvidas')}${card('#/gestante/ajuda','phone','Preciso de ajuda','Caminhos de orientação')}</div>${AVISO}${subnav('gestante')}`};
+R['gestante/direitos']=()=>`${back('#/gestante')}<h1>Conheça seus direitos</h1><div class="grid">${DIREITOS.map(d=>card('#/gestante/direitos/'+d.id,d.ic,d.t,d.r)).join('')}</div>${AVISO}${subnav('gestante/direitos')}`;
+R['gestante/direitos/*']=id=>{const d=DIREITOS.find(x=>x.id===id);if(!d)return nf();return `${back('#/gestante/direitos')}<h1>${d.t}</h1><div class="box">${d.x.map(p=>`<p>${p}</p>`).join('')}<h3 style="margin-top:1.2rem">Orientações práticas</h3><ul>${d.p.map(p=>`<li>${p}</li>`).join('')}</ul>${refs(d.f)}</div>${AVISO}${subnav('gestante/direitos')}`};
+let qs={i:0,sc:0,a:null};
+R['gestante/quiz']=()=>{const q=QUIZ[qs.i];if(!q)return `${back('#/gestante')}<div class="box"><h1>Quiz concluído</h1><p>Você escolheu a opção mais adequada em <b>${qs.sc} de ${QUIZ.length}</b> situações.</p><p>Lembre: cada situação real tem suas circunstâncias e este quiz não classifica casos reais.</p><button class="btn" data-qreset>Refazer</button></div>${subnav('gestante/quiz')}`;
+ const a=qs.a;return `${back('#/gestante')}<h1>Isso é violência obstétrica?</h1><div class="box"><p class="ref">Situação ${qs.i+1} de ${QUIZ.length}</p><h3 style="margin-top:.4rem">${q.s}</h3>${q.o.map((o,i)=>`<button class="opt" data-q="${i}" aria-pressed="${a===i}" ${a!==null?'disabled':''}>${o[0]}</button>`).join('')}
+ ${a!==null?`<div class="note" role="status"><b>${q.o[a][1]?'Opção mais adequada.':'Vale refletir.'}</b> ${q.o[a][2]}<br><br><b>Direitos que podem estar envolvidos:</b> ${q.d}<br><b>Caminhos para buscar esclarecimentos:</b> ${q.c}</div><button class="btn" data-qnext>${qs.i<QUIZ.length-1?'Próxima situação':'Ver resultado'}</button>`:''}</div>${AVISO}${subnav('gestante/quiz')}`};
+R['gestante/diario']=()=>{const L=store.get('diario',[]).sort((a,b)=>b.data.localeCompare(a.data));
+ const yn=n=>`<label>${n[1]}<select name="${n[0]}"><option>Não sei informar</option><option>Sim</option><option>Não</option><option>Não se aplica</option></select></label>`;
+ return `${back('#/gestante')}<h1>Meu diário de atendimento</h1><p class="note">Registros <b>demonstrativos</b>, guardados apenas neste navegador. Não constituem prontuário médico nem prova automática de irregularidade. Não escreva dados reais sensíveis nesta demonstração.</p>
+ <form class="box" id="dF" novalidate><h2>Novo registro</h2><label>Data do atendimento *<input type="date" name="data" required></label><label>Local *<input name="local" required></label><label>Profissional, se conhecido<input name="prof"></label><label>Descrição do acontecimento *<textarea name="desc" required></textarea></label><label>Procedimento realizado<input name="proc"></label>${yn(['expl','Houve explicação prévia?'])}${yn(['cons','Houve consentimento, quando aplicável?'])}${yn(['acomp','Presença de acompanhante?'])}<label>Observações pessoais<textarea name="obs"></textarea></label><button class="btn">Salvar registro</button><p class="msg" id="dm" role="status"></p></form>
+ <h2 style="margin-top:2rem">Histórico</h2>${L.length?L.map(r=>`<article class="rec"><b>${esc(r.data.split('-').reverse().join('/'))} · ${esc(r.local)}</b>${r.prof?`<br>Profissional: ${esc(r.prof)}`:''}<p>${esc(r.desc)}</p>${r.proc?`<p>Procedimento: ${esc(r.proc)}</p>`:''}<p class="ref">Explicação prévia: ${esc(r.expl)} · Consentimento: ${esc(r.cons)} · Acompanhante: ${esc(r.acomp)}</p>${r.obs?`<p class="ref">Obs.: ${esc(r.obs)}</p>`:''}<button class="btn alt sm" data-del="${r.id}">Excluir</button></article>`).join(''):'<div class="box">Nenhum registro ainda. Use o formulário acima para criar o primeiro.</div>'}${subnav('gestante/diario')}`};
+R['gestante/plano']=()=>{const p=store.get('plano',{});const F=[['com','Preferências de comunicação'],['acomp','Acompanhante desejado'],['duv','Dúvidas sobre procedimentos'],['amb','Preferências para o ambiente e o acolhimento'],['conv','Questões a conversar com a equipe']];
+ return `${back('#/gestante')}<h1>Plano de parto</h1><p class="note">O plano expressa preferências e deve ser discutido com a equipe, considerando as circunstâncias clínicas e a legislação aplicável. Guardado apenas neste navegador.</p><form class="box" id="pF">${F.map(([k,l])=>`<label>${l}<textarea name="${k}">${esc(p[k])}</textarea></label>`).join('')}<button class="btn">Salvar plano</button><button type="button" class="btn alt" data-print>Imprimir</button><p class="msg ok" id="pm" role="status"></p></form>${subnav('gestante/plano')}`};
+R['gestante/ajuda']=()=>`${back('#/gestante')}<h1>Preciso de ajuda</h1><div class="grid">${AJUDA.map((a,i)=>card('#/gestante/ajuda/'+i,a.ic,a.t)).join('')}</div>${AVISO}${subnav('gestante/ajuda')}`;
+R['gestante/ajuda/*']=i=>{const a=AJUDA[i];if(!a)return nf();return `${back('#/gestante/ajuda')}<h1>${a.t}</h1><div class="box ${a.em?'':''}"><p>${a.x}</p>${a.l?`<ul>${a.l.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${a.to?`<a class="btn" style="display:inline-block;text-decoration:none" href="${a.to}">Ir para a página</a>`:''}</div>${a.em?'<p class="note alert"><b>Emergência:</b> não espere pelo aplicativo. Ligue 192 ou vá à unidade de emergência mais próxima.</p>':''}${AVISO}${subnav('gestante/ajuda')}`};
+R['acompanhante']=()=>{document.body.className='acomp';return `${back('#/','Início')}<h1>Como posso ajudar?</h1><div class="grid">${ACOMP_INFO.map(([t,s])=>`<div class="card"><span class="ic">${ic('heart')}</span><span><b>${t}</b><small>${s}</small></span></div>`).join('')}</div>${checklist('acomp',ACOMP_CHECK,'Estou preparado para acompanhar?',false)}${AVISO}`};
+const profTabs=c=>`<div class="tabs" role="navigation" aria-label="Painel profissional">${[['profissional','Prática segura'],['profissional/situacoes','Situações de atenção'],['profissional/civil','Responsabilidade civil'],['responsabilidade-civil','Fluxograma']].map(([r,t])=>`<a href="#/${r}" ${c===r?'aria-current="page"':''}>${t}</a>`).join('')}</div>`;
+R['profissional']=()=>{document.body.className='prof';return `${back('#/','Início')}<h1>Painel do profissional de saúde</h1>${profTabs('profissional')}${checklist('prof',PROF_CHECK,'Prática segura',true)}<p class="note">O checklist é educativo e não substitui protocolos clínicos, normas profissionais ou avaliação das circunstâncias concretas.</p>`};
+R['profissional/situacoes']=()=>{document.body.className='prof';return `${back('#/','Início')}<h1>Situações de atenção</h1>${profTabs('profissional/situacoes')}${SITUACOES.map(([t,l])=>`<details><summary>${t}</summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')}<p class="note">Cenários hipotéticos, sem diagnóstico ou orientação clínica individual. Siga sempre os protocolos da sua instituição.</p>`};
+R['profissional/civil']=()=>{document.body.className='prof';return `${back('#/','Início')}<h1>Responsabilidade civil</h1>${profTabs('profissional/civil')}<p style="margin-top:1rem">Noções didáticas. A responsabilidade depende do regime jurídico aplicável e das circunstâncias do caso. Um resultado adverso, isoladamente, não comprova erro nem gera automaticamente dever de indenizar.</p>${CIVIL.map(([t,x])=>`<details><summary>${t}</summary><p>${x}</p></details>`).join('')}${refs(['cc','cdc','cem'])}${AVISO}`};
+R['responsabilidade-civil']=()=>{document.body.className='prof';const s=qs.f;return `${back('#/','Início')}<h1>Responsabilidade civil: fluxograma</h1>${profTabs('responsabilidade-civil')}<p style="margin-top:1rem">Toque em cada etapa para ver uma explicação curta.</p><div class="flow">${FLUXO.map((f,i)=>`<button data-f="${i}" aria-pressed="${s===i}">${f[0]}</button>${i<4?'<span aria-hidden="true">↓</span>':''}`).join('')}</div><div class="box" id="fx" role="status">${s!=null?`<b>${FLUXO[s][0]}</b><p>${FLUXO[s][1]}</p>`:'Selecione uma etapa.'}</div><p class="note">Fluxograma simplificado para fins educacionais. Não representa uma sequência obrigatória ou suficiente em todos os casos.</p>`};
+const nf=()=>`<h1>Página não encontrada</h1><p><a href="#/">Voltar ao início</a></p>`;
+function route(){
+ const p=(location.hash.replace(/^#\/?/,'')||'').replace(/\/$/,'');let h;
+ if(R[p])h=R[p]();else{const m=Object.keys(R).find(k=>k.endsWith('/*')&&p.startsWith(k.slice(0,-1)));h=m?R[m](decodeURIComponent(p.slice(m.length-1))):nf()}
+ app.innerHTML=h;
+ document.querySelectorAll('.top nav a').forEach(a=>{const t=a.getAttribute('href').slice(2);a.toggleAttribute('aria-current',t&&p.split('/')[0]===t.split('/')[0]&&!(p==='responsabilidade-civil'&&t!=='responsabilidade-civil'))});
+ window.scrollTo(0,0);app.focus({preventScroll:true});
+}
+addEventListener('hashchange',()=>{qs.a=null;route()});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.q!==undefined){qs.a=+d.q;if(QUIZ[qs.i].o[qs.a][1])qs.sc++;route()}
+ else if(d.qnext!==undefined){qs.i++;qs.a=null;route()}
+ else if(d.qreset!==undefined){qs={i:0,sc:0,a:null};route()}
+ else if(d.del){store.set('diario',store.get('diario',[]).filter(r=>r.id!=d.del));route()}
+ else if(d.f!==undefined){qs.f=+d.f;route()}
+ else if(d.reset){store.set(d.reset,[]);route()}
+ else if(d.done){const n=store.get(d.done,[]).length,tot=+d.total;const m=$('#ckmsg');m.className='msg '+(n===tot?'ok':'err');m.textContent=n===tot?'Checklist concluído. Lembre-se: ele é educativo e não substitui protocolos.':`Faltam ${tot-n} item(ns). Revise antes de concluir.`}
+ else if(d.print!==undefined)print()});
+document.addEventListener('change',e=>{const c=e.target;if(!c.dataset.ck)return;const st=store.get(c.dataset.ck,[]),i=+c.dataset.i;store.set(c.dataset.ck,c.checked?[...new Set([...st,i])]:st.filter(x=>x!==i));const y=window.scrollY;route();window.scrollTo(0,y)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));
+ if(f.id==='dF'){const m=$('#dm');if(!v.data||!v.local.trim()||!v.desc.trim()){m.className='msg err';m.textContent='Preencha data, local e descrição para salvar.';return}
+  const L=store.get('diario',[]);L.push({...v,id:Date.now()});if(store.set('diario',L)){route();$('#dm').className='msg ok';$('#dm').textContent='Registro salvo neste navegador.'}else{m.className='msg err';m.textContent='Não foi possível salvar: o armazenamento do navegador está indisponível.'}}
+ if(f.id==='pF'){$('#pm').textContent=store.set('plano',v)?'Plano salvo neste navegador.':'Não foi possível salvar.'}
+ if(f.id==='sobreF'){$('#sm').textContent=store.set('sobre',v)?'Salvo.':'Não foi possível salvar.'}});
+route();
+</script>
+
+</body>
+</html>
